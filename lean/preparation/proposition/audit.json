@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若原书按正指数计，冻结题面加上零次幂一。加入这一个元素，所得集合与原集合同时有限或同时无限。",
+      "clause": "en-statement",
+      "conclusion": "对 Set.Finite 的证明给出原问的肯定答案，即存在统一界 B 使所有 n 大于 B 的幂都出现数字二。否证则对每个 B 都要求找到更大的合格指数。",
+      "definitions": "给定指数产生一个正自然数。Nat.digits 3 返回低位在前的列表，List.Subset 按成员资格解释 every digit，容许重复和任意顺序。",
+      "dependencies": "固定 Mathlib 的 digitsAux 用商与余数列出实际数位，digits_lt_base 保证各数位小于基数三，Set.Finite 处理定义出的指数集合。",
+      "hypotheses": "自然数幂的底数显式为二，Nat.digits 的基数显式为三。英语 nonnegative integers 落在 ℕ 中，题面未设指数上界。",
+      "nonvacuity": "指数二给出三进制 11，重复的一通过列表包含性。指数一给出三进制 2，违反数位限制，因此这个判据确实选出一部分指数。",
+      "quantifiers": "有限性作用于符合判据的全部非负指数。先取一个自然数指数，再对该幂的实际三进制数位逐一要求其为零或一。",
+      "scope_and_credit": "Erdős 与 Graham 1980 年专著提出这一有限性问。Erdős 1979 年明确提出界八，该主张成立会给出有限性的一个充分理由。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指数八的三进制 100111 同时含内部零和多个一，均受逐位判据覆盖。指数零的幂值一也在中文所指的范围内。",
+      "clause": "zh-statement",
+      "conclusion": "肯定回答给出某个统一界，否定回答要求对所有界找到更大的合格指数。单个超过八的合格指数只足以否定 1979 年的固定界主张。",
+      "definitions": "标准三进制将幂值唯一写成有限的逐位和。数位只取零或一时，取值为一的下标组成互异的三的幂所对应的有限集合。",
+      "dependencies": "指数到幂值的映射严格递增。结合三进制展开的唯一性，合格指数与合格幂值一一对应，两种计数方式的有限性等价。",
+      "hypotheses": "中文将非负性加在指数上，幂底数和进制分别固定为二和三。数位可以包含内部的零，也可以全部为一，题面没有长度或非零位数限制。",
+      "nonvacuity": "指数零、二和八给出合格实例，指数一给出不合格实例。更大指数是否合格仍由同样的判据决定。",
+      "quantifiers": "“只有有限多个”管辖整个合格指数集。“每一位”管辖固定指数所得列表中的所有成员。“或”在每个数位内部选择零或一。",
+      "scope_and_credit": "中文译文与原书印刷页第 80 页的主问题同义。同段随后要求判断只许数字一和二时的最大指数是否为十五，该问改变了数位条件和结论形式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零指数给出幂值一，Nat.digits 3 1 为 [1]。Mathlib 对零值返回空列表，但二的自然数次幂均为正，该分支不会用于这里的幂值。",
+      "clause": "en-assumptions",
+      "conclusion": "此段确定有限性计数的定义域和成员判据。整个集合仍由题面的有限性命题封闭，展开约定没有缩小待判断的自然数范围。",
+      "definitions": "Nat.digits 3 对正输入反复取模三并整除三，商为零时结束。最后保留的数位来自小于三的正数，故最高有效位非零。",
+      "dependencies": "固定 Mathlib 的 digitsAux 与 digits_of_lt 解释取余顺序和一位数的情况。ofDigits_digits 把输出列表按原进制重建成同一自然数。",
+      "hypotheses": "ordinary base-three expansion without leading zeros 明确采用规范三进制表示。自然数二的任意自然数次幂均为正，满足该表示的正输入条件。",
+      "nonvacuity": "指数零通过逐位检查是因为实有一个数位一。指数一也有非空列表，其中实有一个数位二，因而检查失败。",
+      "quantifiers": "指数遍历从零起的所有自然数。逐位检查的范围由每个幂值的规范展开长度决定，覆盖从最低有效位到最高有效位的每一个位置。",
+      "scope_and_credit": "这一展开约定把原书的零一系数解释为实际数位的有限支集。原书列举四和二百五十六，E406 索引也列出一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零指数的展开为 1，不产生前导零。指数八中的两个内部零确实在列表中，说明无前导零约定不会排除内部零。",
+      "clause": "zh-assumptions",
+      "conclusion": "指数零的纳入将合格集合增加至多一个元素，保持有限性和其否定的真假。内层逐位条件仍覆盖所有实际数位。",
+      "definitions": "“无前导零”确定通常书写中最高位的边界。Mathlib 反向存放数位，最高位位于列表末尾，集合成员判据与书写顺序无关。",
+      "dependencies": "冻结目标从 Mathlib 取得自然数幂和 Nat.digits。本次用题面实际字符串渲染了黑板体自然数符号、花括号、续列省略号与零次幂等式。",
+      "hypotheses": "“包含零次幂”保留正幂值一，并未允许把零当成二的幂。普通展开适用于每个幂值，无需另加正性或指数大小假设。",
+      "nonvacuity": "合格的零指数与被排除的一次幂均用正幂值检验。两者的列表都恰有一个成员，区分来自数字一与数字二。",
+      "quantifiers": "中文自然数记号明确包含零且没有上界。对每个指数都检查其完整的有限数位列表，检查位置的个数可以随指数增长。",
+      "scope_and_credit": "原书的常规整数展开覆盖全部有效位。Idowu 在重复单位数坐标中求得的是指定深度的后缀分类，全展开有限性仍是原问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "450e58f587fcb3f66427489d593183315ede253d8de31dc77e3f5a489baf10a8",
+  "repository": "lean4human/L4H-20261213-232047-7682-PowersOfTwoOmittingTwoInTernaryAreFinite",
+  "reviewer_operation": "site-review-U4V9T9qkzEKyqFsxYVMtznV__cGxko2f0Bdj7-H-IIs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 与 Graham 1980 年专著印刷页第 80 页、PDF 第 76 页以 Is it true that 引出方程，并问零一系数时是否只有有限多个解。每个正整数幂值有唯一的规范三进制展开。取其中等于一的位次得到原方程的有限支集，由互异的三的幂求和反过来给出同一展开。自然数指数严格递增地对应二的幂，因此按指数计数、按幂值计数和按方程的规范解计数有相同的有限性。若原文按正指数理解，加入零指数只增加一个解。双语题面和 Lean 保留同一个全域判据，两种方向都足以答复主问。1979 年给定界八以及原书同段只许数字一、二的最大指数问另有命题。七条冻结引文中涉及的计数、计算、位数受限定理和有限深度后缀都各有明确范围。已按原件确认 Saye 引文的双语定位与链接三处勘误，并已严格渲染冻结的十四处公式。",
+  "source_digest": "c80e615ed018a410abd6af1590c9d3c3bc7972a0e371423e5bea6316af336c47",
+  "target_id": "proposition"
+}
