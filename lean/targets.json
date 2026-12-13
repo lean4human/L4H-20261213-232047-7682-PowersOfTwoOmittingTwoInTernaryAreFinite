@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bafd2f1e3b3f1a1e1a37f14604781569ccd416632ac9614887c8dee05cc3756e",
-      "source": {
-        "revision": "aebc3aedb14269f47a02d9e3fa5db3ee6cee82dd",
-        "path": "README.md",
-        "sha256": "c80e615ed018a410abd6af1590c9d3c3bc7972a0e371423e5bea6316af336c47",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Printed page 80, PDF page 76, the paragraph asking whether the powers of two that are sums of distinct powers of three are finite in number. 印刷页第 80 页，PDF 第 76 页，询问能写成互异的 3 的幂之和的 2 的幂是否只有有限多个的一段。",
-        "prior_credit": "Paul Erdős proposed a specific cutoff in 1979. Erdős and Graham asked the finiteness question in their 1980 monograph. Narkiewicz gave a counting bound. Saye tested a finite exponent range, Dimitrov and Howe settled the case with at most twenty-five nonzero digits, and Idowu described the structure of allowed suffixes.\n埃尔德什在 1979 年提出了一个具体的指数界。埃尔德什与格雷厄姆在 1980 年的专著中提出有限性问题。纳尔凯维奇给出了计数上界，赛伊检验了有限范围的指数，迪米特洛夫与豪解决了至多有二十五个非零位的情形，伊多乌描述了允许数字构成的后缀结构。"
-      },
       "reading": {
         "en": {
           "statement": "Are there only finitely many nonnegative integers $n$ for which every digit of the base-three expansion of $2^n$ is either $0$ or $1$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什关于 2 的幂的三进制展开问题",
           "value": "这个命题询问是否存在一个指数界，使得超过该界的每个 2 的幂在三进制下都含数字 2。命题的否定断言，任意大的指数界之外仍有只含 0 和 1 的 2 的幂。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零次幂为一，有且仅有数位一。原书只举正指数例子。按正指数或非负指数理解只相差这一个合格解。",
+        "correspondence": {
+          "conclusion": "合格指数集有限等价于存在自然数界，其外每个幂都出现数字二。其否定等价于每个界之外都有一个合格指数。",
+          "correspondence": "将指数映到对应的二的幂给出合格指数集与合格幂值集的双射。再用展开唯一性得到原书方程的有限支集表示，因而两种真假方向均被保留。",
+          "definitions": "三进制唯一展开把每个零一系数的有限支集与一个只含零和一的规范数位表对应起来。列表的存储方向不影响这个逐位条件。",
+          "hypotheses": "取全部自然数指数，幂底为二，展开基数为三。允许位值为零或一，条件直接放在集合推导式内，无额外全局前提。",
+          "reviewer": "site-review-U4V9T9qkzEKyqFsxYVMtznV__cGxko2f0Bdj7-H-IIs",
+          "scope": "登记 1980 年原书的有限性主问。1979 年带明确界的主张和只许一、二时十五是否为最大指数的提问各有自己的目标。",
+          "source_statement": "Erdős 与 Graham 的 1980 年专著印刷页第 80 页询问 2 的幂等于零一系数的三的幂之和是否只有有限多个解。"
+        },
+        "dependencies": "冻结文件显式导入 Mathlib。静态对应使用固定的 Nat.digits 定义、列表成员包含、自然数幂的单射性和自然数有限子集的有界性。",
+        "domains": "指数与幂值均在自然数域，幂值始终正。列表由三进制数位构成，数位本来可取零、一、二，右侧名单将合格值限为零或一。",
+        "evidence": {
+          "audit_sha256": "e9005e4ddb2f254a5e7b13298a3d2830384efa2fbe7bea31b4aa6771da6baaf5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "450e58f587fcb3f66427489d593183315ede253d8de31dc77e3f5a489baf10a8"
+        },
+        "nonvacuity": "指数零、二、八分别得到三进制 1、11、100111。指数一得到三进制 2，展示了合格和不合格的两种情况。",
+        "preparer": "site-publication-aebc3aedb14269f47a02d9e3fa5db3ee6cee82dd",
+        "reviewer": "site-review-U4V9T9qkzEKyqFsxYVMtznV__cGxko2f0Bdj7-H-IIs",
+        "source_sha256": "c80e615ed018a410abd6af1590c9d3c3bc7972a0e371423e5bea6316af336c47",
+        "target_digest": "bafd2f1e3b3f1a1e1a37f14604781569ccd416632ac9614887c8dee05cc3756e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Printed page 80, PDF page 76, the paragraph asking whether the powers of two that are sums of distinct powers of three are finite in number. 印刷页第 80 页，PDF 第 76 页，询问能写成互异的 3 的幂之和的 2 的幂是否只有有限多个的一段。",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed a specific cutoff in 1979. Erdős and Graham asked the finiteness question in their 1980 monograph. Narkiewicz gave a counting bound. Saye tested a finite exponent range, Dimitrov and Howe settled the case with at most twenty-five nonzero digits, and Idowu described the structure of allowed suffixes.\n埃尔德什在 1979 年提出了一个具体的指数界。埃尔德什与格雷厄姆在 1980 年的专著中提出有限性问题。纳尔凯维奇给出了计数上界，赛伊检验了有限范围的指数，迪米特洛夫与豪解决了至多有二十五个非零位的情形，伊多乌描述了允许数字构成的后缀结构。",
+        "revision": "aebc3aedb14269f47a02d9e3fa5db3ee6cee82dd",
+        "sha256": "c80e615ed018a410abd6af1590c9d3c3bc7972a0e371423e5bea6316af336c47"
+      },
+      "state": "ready",
+      "target_digest": "bafd2f1e3b3f1a1e1a37f14604781569ccd416632ac9614887c8dee05cc3756e"
     }
   }
 }
